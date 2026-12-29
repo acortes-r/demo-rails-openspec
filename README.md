@@ -1,7 +1,22 @@
-# Demo Rails OpenSpec
+# Tres Nubes: User Administration
 
-Small Rails app with a login, used as the starting point for a live demo of
-spec-driven development with OpenSpec and Cursor.
+Internal panel where Cafetería Tres Nubes manages the people who can access its
+systems. Tres Nubes is a fictional coffee shop chain; all data here is made up.
+
+## Business context
+
+- The company has several branches and hires new staff often.
+- The office team administers users. Everyone who can sign in is an administrator.
+- A user has a name, an email address and a password.
+- An email address belongs to a single user.
+- The interface is in Spanish. Code, tests and docs are in English.
+
+## Current state
+
+- Sign in and sign out
+- Home page for signed in users
+
+There is no screen to list or create users yet; they are added from `db/seeds.rb`.
 
 ## Requirements
 

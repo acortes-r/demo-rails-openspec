@@ -14,5 +14,6 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "h1", "Hola, Usuario Uno"
+    assert_select ".navbar-brand", "Tres Nubes · Usuarios"
   end
 end

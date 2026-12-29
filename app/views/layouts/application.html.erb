@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
   <head>
-    <title><%= content_for(:title) || "Demo Rails" %></title>
+    <title><%= [ content_for(:title), "Tres Nubes" ].compact.join(" · ") %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -14,7 +14,7 @@
     <% if authenticated? %>
       <nav class="navbar bg-white border-bottom">
         <div class="container">
-          <%= link_to "Demo Rails", root_path, class: "navbar-brand" %>
+          <%= link_to "Tres Nubes · Usuarios", root_path, class: "navbar-brand" %>
           <%= button_to "Cerrar sesión", session_path, method: :delete, class: "btn btn-outline-secondary btn-sm" %>
         </div>
       </nav>
