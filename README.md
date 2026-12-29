@@ -1,24 +1,28 @@
-# README
+# Demo Rails OpenSpec
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Small Rails app with a login, used as the starting point for a live demo of
+spec-driven development with OpenSpec and Cursor.
 
-Things you may want to cover:
+## Requirements
 
-* Ruby version
+- Ruby 3.3.14
+- SQLite 3
 
-* System dependencies
+## Run it
 
-* Configuration
+```bash
+bin/setup --skip-server
+bin/dev
+```
 
-* Database creation
+Open http://localhost:3000 and sign in with the fictional development user:
 
-* Database initialization
+- Email: `ana@example.com`
+- Password: `password123`
 
-* How to run the test suite
+## Test it
 
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+```bash
+bin/rails test
+bin/rubocop
+```
