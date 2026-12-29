@@ -1,28 +1,30 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
   <head>
-    <title><%= content_for(:title) || "Demo Rails Openspec" %></title>
+    <title><%= content_for(:title) || "Demo Rails" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Demo Rails Openspec">
-    <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-
     <%= yield :head %>
-
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
-
-    <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
-
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app %>
   </head>
 
-  <body>
-    <%= yield %>
+  <body class="bg-body-tertiary">
+    <% if authenticated? %>
+      <nav class="navbar bg-white border-bottom">
+        <div class="container">
+          <%= link_to "Demo Rails", root_path, class: "navbar-brand" %>
+          <%= button_to "Cerrar sesión", session_path, method: :delete, class: "btn btn-outline-secondary btn-sm" %>
+        </div>
+      </nav>
+    <% end %>
+
+    <main class="container py-4">
+      <%= tag.div flash[:alert], class: "alert alert-danger", role: "alert" if flash[:alert] %>
+      <%= tag.div flash[:notice], class: "alert alert-success", role: "status" if flash[:notice] %>
+
+      <%= yield %>
+    </main>
   </body>
 </html>
